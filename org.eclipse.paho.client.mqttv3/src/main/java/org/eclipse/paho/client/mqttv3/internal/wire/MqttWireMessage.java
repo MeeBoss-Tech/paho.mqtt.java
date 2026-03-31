@@ -139,7 +139,10 @@ public abstract class MqttWireMessage {
 		try {
 			int first = ((getType() & 0x0f) << 4) ^ (getMessageInfo() & 0x0f);
 			byte[] varHeader = getVariableHeader();
-			int remLen = varHeader.length + getPayload().length;
+			// KIM: subclasses must not return null from getPayload(); guard for safety (see MqttPubAck).
+			byte[] payloadBytes = getPayload();
+			int payloadLen = payloadBytes != null ? payloadBytes.length : 0;
+			int remLen = varHeader.length + payloadLen;
 
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			DataOutputStream dos = new DataOutputStream(baos);

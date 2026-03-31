@@ -73,6 +73,9 @@ public class MqttOutputStream extends OutputStream {
 		final String methodName = "write";
 		byte[] bytes = message.getHeader();
 		byte[] pl = message.getPayload();
+		if (pl == null) {
+			pl = new byte[0];
+		}
 //		out.write(message.getHeader());
 //		out.write(message.getPayload());
 		out.write(bytes,0,bytes.length);
